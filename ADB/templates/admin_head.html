@@ -1,0 +1,125 @@
+{% include "links.html" %}
+
+<head>
+  <meta charset="UTF-8">
+  <title>Login | Food Truck Management</title>
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500&display=swap" rel="stylesheet">
+</head>
+
+
+<nav>
+  <div class="logo">FoodTruck</div>
+  <div class="nav-links">
+    <a href="/admin_home">Home</a>
+    <a href="/add_categories">Categories</a>
+    <a href="/add_location">locations</a>
+    <a href="/view_food_trucks">FoodTrucks</a>
+    <a href="/view_delivery_boys">DeliveryBoys</a>
+    <a href="/view_orders?status=ordered">Orders</a>
+    <a href="/view_orders?status=history">History</a>
+    <a href="/">Logout</a>
+  </div>
+</nav>
+
+
+
+
+
+
+
+
+
+
+<style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background: url('https://images.unsplash.com/photo-1600891964599-f61ba0e24092') no-repeat center top,
+                  url('https://images.unsplash.com/photo-1556740749-887f6717d7e4') no-repeat center bottom,
+                  url('https://images.unsplash.com/photo-1532634896-26909d0d4b98') no-repeat center center;
+      background-size: cover, cover, cover;
+      background-attachment: fixed;
+      background-blend-mode: overlay;
+      background-color: rgba(255, 255, 255, 0.6);
+      min-height: 100vh;
+    }
+
+    nav {
+      background-color: rgba(255, 235, 59, 0.95); /* semi-transparent yellow */
+      padding: 20px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+      position: sticky;
+      top: 0;
+      z-index: 999;
+    }
+
+    .logo {
+      font-size: 2rem;
+      font-weight: bold;
+      color: #222;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 30px;
+    }
+
+    .nav-links a {
+      position: relative;
+      text-decoration: none;
+      color: #222;
+      font-weight: 600;
+      padding: 5px 0;
+      transition: all 0.3s ease;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      height: 2px;
+      width: 100%;
+      background-color: #333;
+      transform: scaleX(0);
+      transform-origin: right;
+      transition: transform 0.3s ease-in-out;
+    }
+
+    .nav-links a:hover::after {
+      transform: scaleX(1);
+      transform-origin: left;
+    }
+
+    .nav-links a:hover {
+      color: #000;
+    }
+
+    @media (max-width: 768px) {
+      nav {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .nav-links {
+        flex-direction: column;
+        width: 100%;
+        margin-top: 10px;
+      }
+
+      .nav-links a {
+        padding: 10px 0;
+      }
+    }
+  </style>
+

@@ -1,0 +1,79 @@
+{% include 'admin_head.html' %}
+
+<!DOCTYPE html>
+<html>
+<head>
+  <style>
+
+
+    form {
+      max-width: 500px;
+      margin: auto;
+      background: #ffffff;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+
+    input[type="text"],
+    input[type="number"],
+    input[type="file"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 10px 15px;
+      margin: 10px 0 20px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      box-sizing: border-box;
+      font-size: 14px;
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 100px;
+    }
+
+    input[type="submit"] {
+      background-color: #4CAF50;
+      color: white;
+      padding: 12px;
+      width: 100%;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    input[type="submit"]:hover {
+      background-color: #45a049;
+    }
+
+    h2 {
+      text-align: center;
+      color: #333;
+    }
+  </style>
+</head>
+<body>
+
+<h2>Modify Truck</h2>
+
+<form action="edit_food_truck_action" method="post" >
+    <input type="hidden" name="food_truck_id" value="{{food_truck_id}}">
+            <input type="text" name="truck_name" placeholder="Enter Food Truck Name" value="{{food_truck['truck_name']}}" >
+         <input type="text" name="owner_name" placeholder="Enter Owner Name" value="{{food_truck['owner_name']}}" >
+<!--      <input type="text" name="last_name" placeholder="Enter Last Name" required>-->
+      <input type="text" name="email" placeholder="Enter Email" value="{{food_truck['email']}}" >
+      <input type="number" name="phone" placeholder="Enter Phone" value="{{food_truck['phone']}}">
+
+      <input class="form-input" type="number" id="zipcode" name="zipcode"  maxlength="6"  placeholder="Enter Zipcode" value="{{food_truck['zipcode']}}">
+      <input type="text" class="form-select" id="state" name="state" placeholder="Enter State" value="{{food_truck['state']}}">
+      <input type="text" class="form-select" id="city" name="city" placeholder="Enter City" value="{{food_truck['city']}}">
+    <textarea class="form-textarea" id="foodCategory" name="foodCategory" placeholder="Enter Food Category" >{{food_truck['foodCategory']}}</textarea>
+
+  <input type="submit" value="Modify">
+</form>
+
+</body>
+</html>

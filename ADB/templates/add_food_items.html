@@ -1,0 +1,86 @@
+{% include 'food_truck_head.html' %}
+{% include 'links.html' %}
+
+<style>
+  .container {
+    max-width: 1200px;
+    margin: auto;
+    padding: 20px;
+  }
+
+  .actions {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 20px;
+  }
+
+  .actions a {
+    padding: 10px 15px;
+    background-color: #28a745;
+    color: white;
+    text-decoration: none;
+    border-radius: 6px;
+    font-weight: bold;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); /* 3–4 columns responsive */
+    gap: 20px;
+  }
+
+  .card {
+    background: #fff;
+    border-radius: 10px;
+    padding: 15px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .card img {
+    width: 100%;
+    max-height: 180px;
+    object-fit: cover;
+    border-radius: 8px;
+  }
+
+  .card h3 {
+    margin: 10px 0 5px;
+    font-size: 1.2rem;
+  }
+
+  .card p {
+    margin: 5px 0;
+    color: #555;
+  }
+
+  .card .price {
+    color: #e67e22;
+    font-weight: bold;
+    font-size: 1.1rem;
+  }
+</style>
+
+<div class="container">
+
+  <div class="actions">
+    <a href="/add_food_item">+ Add Food Item</a>
+  </div>
+
+  <div class="grid">
+    {% for food_item in food_items %}
+    {% set category = get_category_by_category_id(food_item['category_id']) %}
+    <div class="card">
+      <img src="../static/pictures/{{food_item['picture'] }}" alt="{{ food_item['food_name'] }}">
+      <h3>{{ food_item['food_name'] }}</h3>
+      <p class="price">${{ food_item['price'] }}</p>
+      <p>Category  : <strong>{{ category['category_name'] }}</strong></p>
+      <p>{{ food_item['description'] }}</p>
+    </div>
+    {% endfor %}
+  </div>
+
+</div>

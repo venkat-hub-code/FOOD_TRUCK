@@ -1,0 +1,138 @@
+
+<head>
+  <meta charset="UTF-8">
+  <title>Login | Food Truck Management</title>
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <div class="login-box">
+    <h2>Welcome to Food Truck Management</h2>
+
+    <form action="/customer_registration_action" method="POST">
+      <input type="text" name="first_name" placeholder="Enter First Name" required>
+      <input type="text" name="last_name" placeholder="Enter Last Name" required>
+      <input type="email" name="email" placeholder="Enter Email" required>
+      <input type="number" name="phone" placeholder="Enter Phone" required>
+      <input type="password" name="password" placeholder="Enter Password" required>
+      <input class="form-input" type="number" id="zipcode" name="zipcode"  maxlength="6"  placeholder="Enter Zipcode" required>
+      <input type="text" class="form-select" id="state" name="state" placeholder="Enter State">
+      <input type="text" class="form-select" id="city" name="city" placeholder="Enter City">
+      <textarea class="form-textarea" id="address" name="address" placeholder="Enter Address" required minlength="10" maxlength="50"></textarea>
+
+      <button type="submit">Register</button>
+        If you have an account..?<br>
+      <a href="/customer_login">Click to Login</a>
+
+    </form>
+
+    <p class="quote">Serving flavor on wheels, powered by smart management.</p>
+  </div>
+
+</body>
+
+<style>
+    body {
+      margin: 0;
+      font-family: 'Quicksand', sans-serif;
+      background: linear-gradient(120deg, #f6d365, #fda085);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .login-box {
+      background: #ffffff;
+      padding: 40px 30px;
+      border-radius: 15px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+      width: 350px;
+      text-align: center;
+      animation: fadeIn 1s ease;
+    }
+
+    .login-box h2 {
+      margin-bottom: 20px;
+      color: #ff6f61;
+    }
+
+    .login-box input {
+      width: 100%;
+      padding: 12px;
+      margin: 10px 0;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 16px;
+    }
+    .login-box select {
+      width: 100%;
+      padding: 12px;
+      margin: 10px 0;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 16px;
+    }
+
+
+    .login-box button {
+      width: 100%;
+      padding: 12px;
+      background-color: #ff6f61;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .login-box button:hover {
+      background-color: #e65c4f;
+    }
+
+    .logo {
+      width: 80px;
+      margin-bottom: 15px;
+      animation: float 3s infinite ease-in-out;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .quote {
+      margin-top: 10px;
+      font-size: 14px;
+      color: #888;
+    }
+  </style>
+
+
+<style>
+  ...
+  .login-box input {
+    ...
+  }
+  .login-box select {
+    ...
+  }
+
+  .login-box textarea {
+    width: 100%;
+    padding: 12px;
+    margin: 10px 0;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-size: 16px;
+    resize: vertical;
+    min-height: 60px;
+  }
+  ...
+</style>

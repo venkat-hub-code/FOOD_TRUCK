@@ -1,0 +1,99 @@
+
+<head>
+  <meta charset="UTF-8">
+  <title>Login | Food Truck Management</title>
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <div class="login-box">
+    <img class="logo" src="https://cdn-icons-png.flaticon.com/512/1046/1046784.png" alt="Food Truck Logo">
+    <h2>Welcome to Food Truck Management</h2>
+
+    <form action="/delivery_boy_login_action" method="POST">
+      <input type="text" name="email" placeholder="Enter Username" required>
+      <input type="password" name="password" placeholder="Enter Password" required>
+      <button type="submit">Login</button>
+        If you don't have an account..?<br>
+      <a href="/delivery_boy_registration">Click to register</a>
+
+    </form>
+
+    <p class="quote">Serving flavor on wheels, powered by smart management.</p>
+  </div>
+
+</body>
+
+<style>
+    body {
+      margin: 0;
+      font-family: 'Quicksand', sans-serif;
+      background: linear-gradient(120deg, #f6d365, #fda085);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .login-box {
+      background: #ffffff;
+      padding: 40px 30px;
+      border-radius: 15px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+      width: 350px;
+      text-align: center;
+      animation: fadeIn 1s ease;
+    }
+
+    .login-box h2 {
+      margin-bottom: 20px;
+      color: #ff6f61;
+    }
+
+    .login-box input {
+      width: 100%;
+      padding: 12px;
+      margin: 10px 0;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 16px;
+    }
+
+    .login-box button {
+      width: 100%;
+      padding: 12px;
+      background-color: #ff6f61;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .login-box button:hover {
+      background-color: #e65c4f;
+    }
+
+    .logo {
+      width: 80px;
+      margin-bottom: 15px;
+      animation: float 3s infinite ease-in-out;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .quote {
+      margin-top: 10px;
+      font-size: 14px;
+      color: #888;
+    }
+  </style>

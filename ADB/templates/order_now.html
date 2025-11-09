@@ -1,0 +1,181 @@
+{% include 'customer_head.html' %}
+{% include 'links.html' %}
+<style>
+  .payment-box {
+    max-width: 600px;
+    margin: 40px auto;
+    padding: 30px;
+    background-color: #fff;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    font-family: 'Segoe UI', sans-serif;
+  }
+
+  .payment-title h3 {
+    margin-bottom: 20px;
+    font-size: 1.6rem;
+    text-align: center;
+    color: #333;
+  }
+
+  .payment-options form {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .field-group {
+    margin-bottom: 18px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .field-label {
+    font-weight: 600;
+    margin-bottom: 6px;
+    color: #555;
+  }
+
+  .input-box {
+    padding: 10px 12px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 1rem;
+    background-color: #f9f9f9;
+    transition: border-color 0.3s;
+  }
+
+  .input-box:focus {
+    border-color: #007bff;
+    outline: none;
+  }
+
+  .row-field {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+  }
+
+  .row-field > div {
+    flex: 1;
+  }
+
+  .font-bold {
+    font-weight: bold;
+  }
+
+  .btn-container {
+    margin-top: 20px;
+    text-align: center;
+  }
+
+  .pay-btn {
+    background-color: #28a745;
+    color: white;
+    padding: 12px 25px;
+    font-size: 1.1rem;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background-color 0.3s;
+  }
+
+  .pay-btn:hover {
+    background-color: #218838;
+  }
+
+  /* Placeholder styling */
+  ::placeholder {
+    color: #aaa;
+  }
+
+  /* Mobile responsive */
+  @media screen and (max-width: 600px) {
+    .row-field {
+      flex-direction: column;
+    }
+  }
+</style>
+
+<div class="payment-box">
+    <div class="payment-title">
+        <h3>Payment Details</h3>
+    </div>
+    <div class="payment-options">
+        <form action="order_now_action" method="post">
+            <input type="hidden" name="order_type" value="{{order_type}}">
+            <input type="hidden" name="order_id" value="{{order_id}}">
+            <input type="hidden" name="total_price" value="{{total_price}}">
+            <input type="hidden" name="timing_id" value="{{timing_id}}">
+
+            <div class="field-group">
+                <label for="total_price" class="field-label">Amount</label>
+                <input name="total_price" id="total_price" class="input-box font-bold" value="$ {{total_price}}" disabled>
+            </div>
+
+             {% if order_type=='Pick-up'%}
+            <div class="field-group">
+                <label class="field-label">Pick-up Time</label>
+                <input type="time" name="pick_up_time" class="input-box font-bold">
+            </div>
+            {% endif%}
+            <div class="field-group">
+                <label class="field-label">Payment Method</label>
+                <select name="payment_method" class="input-box" required>
+                    <option value="" disabled selected>Select Payment Method</option>
+                    <option value="Debit Card">Debit Card</option>
+                    <option value="Credit Card">Credit Card</option>
+                </select>
+            </div>
+
+
+            <div class="field-group">
+                <label for="card_holder_name" class="field-label">Card Holder Name</label>
+                <input type="text" name="card_holder_name" class="input-box card-holder" id="card_holder_name" placeholder="Enter Card Holder Name"  maxlength="26" required>
+            </div>
+
+            <div class="field-group">
+                <label for="card_number" class="field-label">Card Number</label>
+                <input type="text" name="card_number" class="input-box card-number" id="card_number" maxlength="19" placeholder="XXXX XXXX XXXX XXXX" required>
+            </div>
+
+            <script>
+                const cardInput = document.getElementById('card_number');
+
+                cardInput.addEventListener('input', function (e) {
+                    let value = e.target.value.replace(/\D/g, '');
+                    value = value.substring(0, 16);
+                    let formatted = value.replace(/(.{4})/g, '$1 ').trim();
+                    e.target.value = formatted;
+                });
+            </script>
+
+            <div class="field-group row-field">
+                <div>
+                    <label for="expiry_date" class="field-label">Expiry Date</label>
+                    <input type="month" name="expiry_date" class="input-box" id="expiry_date" required >
+                </div>
+
+                <script>
+                    const expiryInput = document.getElementById("expiry_date");
+                    const today = new Date();
+                    const year = today.getFullYear();
+                    const month = String(today.getMonth() + 1).padStart(2, '0');
+                    expiryInput.min = `${year}-${month}`;
+                </script>
+                <div>
+                    <label for="cvv" class="field-label">CVV</label>
+                    <input type="text" name="cvv" class="input-box" id="cvv" placeholder="CVV" maxlength="3" pattern="\d{3}" required>
+                </div>
+
+            </div>
+
+            <div class="btn-container">
+                <button type="submit" class="pay-btn">Pay Now</button>
+            </div>
+            </div>
+        </form>
+    </div>
+</div>
+
+

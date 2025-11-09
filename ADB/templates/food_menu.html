@@ -1,0 +1,142 @@
+{% include 'customer_head.html' %}
+{% include 'links.html' %}
+
+<style>
+  .container {
+    max-width: 1200px;
+    margin: auto;
+    padding: 20px;
+  }
+
+  form {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    gap: 10px;
+  }
+
+  select, input[type="search"] {
+    padding: 10px;
+    font-size: 1rem;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    width: 48%;
+    max-width: 300px;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 20px;
+  }
+
+  .card {
+    background: #fff;
+    border-radius: 10px;
+    padding: 15px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    transition: transform 0.2s;
+  }
+
+  .card:hover {
+    transform: scale(1.03);
+  }
+
+  .card img {
+    width: 100%;
+    max-height: 180px;
+    object-fit: cover;
+    border-radius: 8px;
+    margin-bottom: 10px;
+  }
+
+  .card h3 {
+    margin: 10px 0 5px;
+    font-size: 1.2rem;
+    color: #333;
+  }
+
+  .card p {
+    margin: 5px 0;
+    color: #555;
+  }
+
+  .card .price {
+    color: #e67e22;
+    font-weight: bold;
+    font-size: 1.1rem;
+  }
+
+  .add-to-cart-form {
+    margin-top: 10px;
+    width: 100%;
+  }
+
+  .add-to-cart-form input[type="number"] {
+    padding: 8px;
+    width: 60%;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    margin-right: 10px;
+    font-size: 0.95rem;
+  }
+
+  .add-to-cart-form input[type="submit"] {
+    padding: 8px 12px;
+    background-color: #007bff;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+  }
+
+  .add-to-cart-form input[type="submit"]:hover {
+    background-color: #0056b3;
+  }
+</style>
+
+<div class="container">
+
+  <form action="food_menu" method="GET">
+    <input type="hidden" name="timing_id" value="{{timing_id}}">
+    <input type="hidden" name="food_truck_id" value="{{food_truck_id}}">
+    <select name="category_id" onchange="this.form.submit()">
+      <option value="">Choose Category</option>
+      {% for category in categories %}
+        <option value="{{ category['_id'] }}">{{ category['category_name'] }}</option>
+      {% endfor %}
+    </select>
+
+    <input type="search" name="keyword" placeholder="Search Menu..." value="{{ request.args.get('keyword', '') }}" onchange="this.form.submit()">
+  </form>
+
+  <div class="grid">
+    {% for food_item in food_items %}
+      {% set category = get_category_by_category_id(food_item['category_id']) %}
+      <div class="card">
+        <img src="{{ url_for('static', filename='pictures/' ~ food_item['picture']) }}" alt="{{ food_item['food_name'] }}">
+        <h3>{{ food_item['food_name'] }}</h3>
+        <p class="price">${{ food_item['price'] }}</p>
+        <p>Category: <strong>{{ category['category_name'] }}</strong></p>
+        <p>{{ food_item['description'] }}</p>
+
+        <form class="add-to-cart-form" action="add_to_cart" method="post">
+          <input type="hidden" name="timing_id" value="{{timing_id}}">
+          <input type="hidden" name="food_truck_id" value="{{ food_item['food_truck_id'] }}">
+          <input type="hidden" name="price" value="{{ food_item['price'] }}">
+          <input type="hidden" name="food_item_id" value="{{ food_item['_id'] }}">
+          <input type="number" name="quantity" min="1" placeholder="Qty" required>
+          <input type="submit" value="Add To Cart">
+        </form>
+      </div>
+    {% endfor %}
+  </div>
+
+</div>

@@ -1,0 +1,14 @@
+
+
+{% if session['role']=='admin'%}
+{% include 'admin_head.html' %}
+{% elif session['role']=='customer'%}
+{% include 'customer_head.html' %}
+{% elif session['role']=='delivery_boy' %}
+{% include 'delivery_head.html' %}
+{% elif session['role']=='food_truck' %}
+{% include 'food_truck_head.html' %}
+{% else%}
+    {% include 'head.html' %}
+{% endif %}
+<h1 style="text-align:center" class="mt-100 text-black">{{message2}}</h1>

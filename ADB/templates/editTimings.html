@@ -1,0 +1,136 @@
+{% include 'food_truck_head.html'%}
+
+<style>
+    .container {
+        max-width: 900px;
+        margin: 40px auto;
+        padding: 20px;
+        background-color: #fdfdfd;
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        border-radius: 10px;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    h2 {
+        margin-top: 30px;
+        color: #2c3e50;
+        border-bottom: 2px solid #eee;
+        padding-bottom: 8px;
+    }
+
+    .profile {
+        padding: 10px 20px;
+        background-color: #ecf0f1;
+        border-radius: 6px;
+        margin-bottom: 20px;
+    }
+
+    .profile div {
+        margin-bottom: 8px;
+        font-size: 16px;
+    }
+
+    form {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 15px;
+        margin-top: 15px;
+        align-items: center;
+    }
+
+    select,
+    input[type="time"],
+    input[type="submit"] {
+        padding: 8px 12px;
+        font-size: 15px;
+        border: 1px solid #ccc;
+        border-radius: 4px;
+    }
+
+    input[type="submit"] {
+        background-color: #3498db;
+        color: white;
+        border: none;
+        cursor: pointer;
+        transition: background 0.3s ease;
+    }
+
+    input[type="submit"]:hover {
+        background-color: #2980b9;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 20px;
+    }
+
+    table th, table td {
+        border: 1px solid #ddd;
+        padding: 10px 12px;
+        text-align: center;
+    }
+
+    table thead {
+        background-color: #3498db;
+        color: white;
+    }
+
+    table tbody tr:nth-child(even) {
+        background-color: #f2f2f2;
+    }
+
+table tbody tr:hover {
+    /* background-color: #e0f7fa; */ /* Removed hover effect */
+}
+
+    p {
+        color: #999;
+        margin-top: 10px;
+    }
+
+    @media screen and (max-width: 600px) {
+        form {
+            flex-direction: column;
+        }
+
+        select, input[type="time"], input[type="submit"] {
+            width: 100%;
+        }
+    }
+</style>
+
+<div class="container">
+    <h2>Food Truck Profile</h2>
+    <div class="profile">
+        <div><strong>Name:</strong> {{ food_truck['first_name'] }} {{ food_truck['last_name'] }}</div>
+        <div><strong>Email:</strong> {{ food_truck['email'] }}</div>
+        <div><strong>Phone:</strong> {{ food_truck['phone'] }}</div>
+        <div><strong>Status:</strong> {{ food_truck['status'] }}</div>
+    </div>
+
+    <h2>Update Truck Timings</h2>
+    <form action="editTimingsAction" method="post">
+        {% for timing in food_truck.timings %}
+    {% if str(timing['timing_id']) == str(timing_id) %}
+      {% set from_time = get_from_time_str(timing['from_time']) %}
+      {% set to_time = get_from_time_str(timing['to_time']) %}
+
+      <input type="hidden" name="timing_id" value="{{ timing_id }}">
+
+      <select name="day">
+        {% for day in ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'] %}
+          <option value="{{ day }}" {% if timing['day'] == day %}selected{% endif %}>{{ day }}</option>
+        {% endfor %}
+      </select>
+
+      <input type="time" name="from_time" value="{{ from_time }}">
+      <input type="time" name="to_time" value="{{ to_time }}">
+    {% endif %}
+  {% endfor %}
+        <input type="submit" value="Update Timings">
+    </form>
+
+
+
+</div>

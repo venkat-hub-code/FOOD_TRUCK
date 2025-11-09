@@ -1,0 +1,123 @@
+
+<head>
+  <meta charset="UTF-8">
+  <title>Food Truck Login Portal</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&display=swap" rel="stylesheet">
+</head>
+
+  <div class="landing">
+    <img src="https://cdn-icons-png.flaticon.com/512/1046/1046784.png" alt="Food Truck Logo">
+    <br>
+    <button class="start-btn" onclick="showModules()">Get Started</button>
+  </div>
+
+  <div class="modules" id="loginModules">
+    <a href="/admin_login" style="text-decoration:None;"><div class="module" onclick="alert('Admin Login Clicked')">
+      <img src="https://cdn-icons-png.flaticon.com/512/1828/1828479.png" alt="Admin">
+      <h3>Admin</h3>
+    </div></a>
+    <a href="/food_truck_login" style="text-decoration:None;"><div class="module" onclick="alert('Food Truck Login Clicked')">
+      <img src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png" alt="Food Truck">
+      <h3>Food Truck</h3>
+    </div></a>
+    <a href="/delivery_boy_login" style="text-decoration:None;"><div class="module" onclick="alert('Delivery Boy Login Clicked')">
+      <img src="https://cdn-icons-png.flaticon.com/512/1995/1995470.png" alt="Delivery">
+      <h3>Delivery Boy</h3>
+    </div></a>
+    <a href="/customer_login" style="text-decoration:None;"><div class="module" onclick="alert('Customer Login Clicked')">
+      <img src="https://cdn-icons-png.flaticon.com/512/1077/1077114.png" alt="Customer">
+      <h3>Customer</h3>
+    </div></a>
+  </div>
+
+  <script>
+    function showModules() {
+      document.getElementById('loginModules').style.display = 'flex';
+    }
+  </script>
+
+
+
+
+
+<style>
+    body {
+      margin: 0;
+      font-family: 'Fredoka One', cursive;
+      background: #fff8dc;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+    }
+
+    .landing {
+      text-align: center;
+    }
+
+    .landing img {
+      max-width: 300px;
+      animation: float 3s infinite ease-in-out;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    .start-btn {
+      padding: 15px 30px;
+      background: #ff6f61;
+      color: white;
+      font-size: 18px;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      margin-top: 20px;
+      transition: 0.3s ease;
+    }
+
+    .start-btn:hover {
+      background: #e64a3f;
+      transform: scale(1.05);
+    }
+
+    .modules {
+      margin-top: 40px;
+      display: none;
+      flex-wrap: wrap;
+      gap: 30px;
+      justify-content: center;
+      animation: fadeIn 1s ease forwards;
+    }
+
+    .module {
+      background: #ffd166;
+      padding: 20px;
+      border-radius: 15px;
+      box-shadow: 0 8px 15px rgba(0,0,0,0.1);
+      transition: transform 0.3s;
+      width: 200px;
+      text-align: center;
+      cursor: pointer;
+    }
+
+    .module:hover {
+      transform: translateY(-5px) scale(1.03);
+    }
+
+    .module img {
+      width: 70px;
+      margin-bottom: 10px;
+    }
+
+    .module h3 {
+      margin: 10px 0 0;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>

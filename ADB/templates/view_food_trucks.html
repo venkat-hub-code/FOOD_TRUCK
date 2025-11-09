@@ -1,0 +1,43 @@
+
+{% include 'admin_head.html' %}
+
+<div class="food-truck-table mt-20 w-100">
+    <h3 class="text-center">View Food Trucks</h3>
+    <table border="1" class="w-100">
+        <thead class="">
+            <tr>
+                <th>FoodTruck</th>
+                <th>Owner Name</th>
+                <th>Food Category</th>
+                <th>email</th>
+                <th>phone</th>
+                <th>status</th>
+                <th>Action</th>
+                <th>Modify</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for food_truck in food_trucks %}
+            <tr>
+                <td>{{food_truck['truck_name']}}</td>
+                <td>{{food_truck['owner_name']}}</td>
+                <td>{{food_truck['foodCategory']}}</td>
+                <td>{{food_truck['email']}}</td>
+                <td>{{food_truck['phone']}}</td>
+
+                <td>{{food_truck['status']}}</td>
+                {% if food_truck['status']=="Not Verified" %}
+                    <td><a href="active_food_truck?food_truck_id={{food_truck['_id']}}">Activate</a></td>
+                {% else %}
+                    <td><a href="deactive_food_truck?food_truck_id={{food_truck['_id']}}">Deactivate</a></td>
+                {% endif %}
+                <td><a href="modify_truck?food_truck_id={{food_truck['_id']}}">Modify</a></td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<style>
+
+</style>

@@ -1,0 +1,168 @@
+{% if session['role']=='admin'%}
+{% include 'admin_head.html' %}
+{% elif session['role']=='customer'%}
+{% include 'customer_head.html' %}
+{% elif session['role']=='delivery_boy' %}
+{% include 'delivery_head.html' %}
+{% elif session['role']=='food_truck' %}
+{% include 'food_truck_head.html' %}
+{% endif %}
+{% include 'links.html' %}
+<style>
+  /* Utility spacing */
+.p-20 { padding: 20px; }
+.p-10 { padding: 10px; }
+.p-5 { padding: 5px; }
+.mt-10 { margin-top: 10px; }
+.mt-20 { margin-top: 20px; }
+.mt-100 { margin-top: 100px; }
+.m-10 { margin: 10px; }
+
+/* Flex layout */
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+
+/* Width classes */
+.w-10 { width: 10%; }
+.w-30 { width: 30%; }
+.w-40 { width: 40%; }
+.w-100 { width: 100%; }
+
+/* Card container */
+.card-container {
+  background-color: #fdfdfd;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+}
+
+/* Form elements */
+.form-control {
+  padding: 10px;
+  font-size: 16px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* Section title */
+.section-title {
+  font-size: 20px;
+  font-weight: bold;
+  text-align: center;
+  margin-bottom: 15px;
+}
+
+.middle {
+  text-align: center;
+}
+
+/* Buttons */
+.btn {
+  padding: 10px;
+  border: none;
+  border-radius: 6px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.btn-primary {
+  background-color: #007bff;
+  color: white;
+}
+
+.btn-warning {
+  background-color: #ffc107;
+  color: black;
+}
+
+.btn-sm {
+  font-size: 12px;
+  padding: 6px;
+}
+
+/* Table */
+.table-container {
+  background-color: #fff;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  overflow-x: auto;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.table thead {
+  background-color: #f0f0f0;
+}
+
+.table th, .table td {
+  padding: 10px;
+  text-align: left;
+  border-bottom: 1px solid #ddd;
+}
+
+.table td form {
+  margin: 0;
+}
+</style>
+
+<div class="row p-20 mt-100">
+  <!-- Add Categories Section -->
+  <div class="w-30">
+    <div class="card-container">
+      <div class="section-title middle">Add Categories</div>
+      <form action="add_categories_action">
+        <div class="mt-10">
+          <input type="text" name="category_name" style="color:black" id="category_name" placeholder="Enter Category" class="form-control" required>
+        </div>
+        <div class="mt-20">
+          <input type="submit" value="Add" class="btn w-100 btn-primary p-10 form-control">
+        </div>
+      </form>
+      <div class="text-center m-10">
+        {{message}}
+      </div>
+    </div>
+  </div>
+
+  <div class="w-10"></div>
+
+  <!-- View Categories Section -->
+  <div class="w-60">
+    <div class="table-container">
+      <div class="section-title middle">View Categories</div>
+      <table class="table w-100 p-10 mt-5">
+        <thead>
+          <tr>
+            <th>Category Name</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for category in categories: %}
+            <tr>
+              <td>{{ category['category_name'] }}</td>
+              <td>
+                <a href="edit_category?category_id={{category['_id']}}" class="btn btn-warning form-control">EDIT</a>
+                <a href="delete_category?category_id={{category['_id']}}" class="btn btn-danger form-control" style="background:red">Delete</a>
+
+
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+
+

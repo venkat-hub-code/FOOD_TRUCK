@@ -1,0 +1,362 @@
+
+{% include 'links.html' %}
+{% if session['role']=='customer'%}
+{% include 'customer_head.html' %}
+{% elif session['role']=='food_truck'%}
+{% include 'food_truck_head.html' %}
+{% elif session['role']=='delivery_boy'%}
+{% include 'delivery_head.html' %}
+{% elif session['role']=='admin'%}
+{% include 'admin_head.html' %}
+{% endif%}
+<style>
+  .p-20 {
+    padding: 20px;
+  }
+
+  .card-normal {
+    background: #fff;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  }
+
+  .row {
+    display: flex;
+    flex-wrap: wrap;
+    margin: 10px 0;
+  }
+
+  .col-3 {
+    width: 25%;
+    padding: 5px;
+  }
+
+  .col-9 {
+    width: 75%;
+    padding: 5px;
+  }
+
+  .h5, .h6 {
+    margin: 0;
+    font-weight: normal;
+  }
+
+  .h5 {
+    font-size: 1.1rem;
+  }
+
+  .h6 {
+    font-size: 0.95rem;
+    color: #333;
+  }
+
+  .order-type-row {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    align-items: flex-start;
+  }
+
+  .btn-small, .btn-small-payment, .btn-small-cancel, .order-now-btn {
+    padding: 6px 10px;
+    font-size: 0.9rem;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+  }
+
+  .btn-small {
+    background-color: #007bff;
+    color: white;
+  }
+
+  .btn-small-payment {
+    background-color: #17a2b8;
+    color: white;
+  }
+
+  .btn-small-cancel {
+    background-color: #dc3545;
+    color: white;
+  }
+
+  .order-now-btn {
+    background-color: #28a745;
+    color: white;
+    margin-top: 10px;
+    padding: 8px 16px;
+  }
+
+  .paragraph {
+    font-size: 0.85rem;
+    color: #dc3545;
+    margin: 0 0 6px;
+  }
+
+  .table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+  }
+
+  .table th, .table td {
+    border: 1px solid #ddd;
+    padding: 10px;
+    text-align: center;
+  }
+
+  .table th {
+    background-color: #f8f9fa;
+    font-weight: 600;
+  }
+
+  .product-img {
+    border-radius: 6px;
+    object-fit: cover;
+  }
+
+  .qty-btn {
+    padding: 2px 8px;
+    background-color: #ffc107;
+    border-radius: 4px;
+    text-decoration: none;
+    color: black;
+    font-weight: bold;
+    margin: 0 4px;
+  }
+
+  .qty-number {
+    display: inline-block;
+    min-width: 20px;
+    font-weight: bold;
+  }
+
+  .quantity-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .text-right {
+    text-align: right;
+  }
+
+  .font-bold {
+    font-weight: bold;
+  }
+
+  .a-href {
+    color: #dc3545;
+    text-decoration: none;
+  }
+
+  .a-href:hover {
+    text-decoration: underline;
+  }
+
+  input[type="date"], select {
+    padding: 8px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 0.95rem;
+  }
+
+  select:required:invalid {
+    color: gray;
+  }
+
+  .cancel-cell {
+    padding: 10px;
+    text-align: right;
+  }
+
+  .button-cell {
+    text-align: center;
+  }
+
+  @media screen and (max-width: 768px) {
+    .col-3, .col-9 {
+      width: 100%;
+    }
+
+    .order-type-row {
+      align-items: stretch;
+    }
+
+    .table th, .table td {
+      font-size: 0.85rem;
+      padding: 8px;
+    }
+  }
+</style>
+<div class="p-20">
+    {% for order in orders %}
+        {% set customer = get_customer_by_customer_id(order['customer_id']) %}
+        {% set total_price = namespace(value=0) %}
+        <div class="card-normal mt-20">
+            <div class="row">
+                <div class="col-3" style="font-size:12px">Order By</div>
+                <div class="col-3" style="font-size:12px">Date</div>
+                <div class="col-3" style="font-size:12px">Status</div>
+                {% if 'order_type' in order and status != 'Cart' %}
+                <div class="col-3" style="font-size:12px">Order Type</div>
+                {% endif %}
+            </div>
+
+            <div class="row">
+                <div class="col-3">
+                    <div class="h6">{{customer['first_name']}} {{customer['last_name']}}</div>
+                </div>
+                <div class="col-3">
+                    <div class="h6">{{order['date'].strftime("%y-%d-%m %I:%M %p")}}</div>
+                </div>
+
+                <div class="col-3">
+                    <div class="h5 ">{{order['status']}}</div>
+                </div>
+                <div class="col-3">
+                    <div class="order-type-row">
+                        {% if 'order_type' in order and status != 'Cart' %}
+
+                          {% if order['order_type']=='Pick-up'%}
+                           {% set time = get_time_format(order['pick_up_time'])%}
+                            <div class="h5">{{order['order_type']}} ({{time.strftime("%I:%M %p")}})</div>
+                           {% else%}
+                           <div class="h5">{{order['order_type']}}</div>
+                          {% endif%}
+                        {% endif %}
+
+
+                    </div>
+                </div>
+            </div>
+
+            <table class="table mt-10">
+                <thead>
+                    <tr>
+                        <th>FoodItem</th>
+                        <th>Price</th>
+                        <th>Ordered Quantity</th>
+                        <th>Total Price</th>
+                        {% if order['status'] == 'Cart' %}
+                        <th>Remove</th>
+                        {% endif %}
+                    </tr>
+                </thead>
+                 <tbody>
+                 {% for order_item in order['order_items'] %}
+                  {% set food_item = get_food_item_by_food_item_id(order_item['food_item_id']) %}
+                  {% set item_total = float(food_item['price']) * float(order_item['quantity']) %}
+                        {% set total_price.value = total_price.value + item_total %}
+                 <tr>
+                            <td>
+                                <img src="../static/pictures/{{food_item['picture']}}" height="80px" class="product-img"><br><div>{{food_item['food_name']}}</div>
+                            </td>
+                            <td style="color: red;">$ {{"%.2f"|format(float(food_item['price']))}}</td>
+                            <td style="color: blue;">{{(order_item['quantity'])}}</td>
+                            <td>${{float(order_item['quantity'])*float(food_item['price'])}}</td>
+
+                            {% if session['role'] == 'customer' and order['status'] == 'Cart' %}
+                            <td><a href="remove_from_cart?order_id={{order['_id']}}&food_item_id={{order_item['food_item_id']}}"  class="a-href" style="font-size: medium; font-weight: bold;">Remove</a></td>
+                            {% endif %}
+                        </tr>
+                 {% endfor%}
+                  <td></td>
+                        <td></td>
+                        <td class="text-right font-bold">Total:</td>
+                         {% if order['status']=='Cart'%}
+                     <td class="font-bold">$ {{"%.2f"|format(total_price.value)}}</td>
+                           {% else%}
+                        <td class="font-bold">$ <a href="view_payments?order_id={{order['_id']}}">{{"%.2f"|format(total_price.value)}}</a> </td>
+                       {% endif%}
+                 </tbody>
+
+            </table>
+             {% if session['role'] == 'customer' and order['status'] == 'Cart' %}
+            {% set food_truck = get_truck_timings_by_food_truck_id(order['food_truck_id'])%}
+        <form action="/order_now" method="post">
+    <input type="hidden" name="order_id" value="{{ order['_id'] }}">
+    <input type="hidden" name="food_truck_id" value="{{ order['food_truck_id'] }}">
+    <input type="hidden" name="total_price" value="{{ total_price.value }}">
+            <input type="hidden" name="timing_id" value="{{order['timing_id']}}">
+
+     <label class="field-label">Order Type</label>
+    <select name="order_type" class="input-box" required>
+        <option value="" disabled selected>Choose Order Way</option>
+        <option value="Pick-up">Pick-Up</option>
+        <option value="Delivery">Door Step-Delivery</option>
+    </select>
+            <input type="submit" value="Order Now" class="order-now-btn">
+</form>
+    {% endif%}
+            {% if session['role'] == 'customer' and order['status'] == 'Ordered' %}
+        <form action="cancelOrder" method="post">
+            <input type="hidden" name="order_id" value="{{order['_id']}}">
+            <input type="hidden" name="status" value="Cancelled">
+          <input type="submit" value="Cancel Order" class="order-now-btn" style="background:red">
+        </form>
+    {% endif%}
+     {% if session['role'] == 'food_truck' and order['status'] == 'Ordered' %}
+        <form action="setOrderStatus" method="post">
+            <input type="hidden" name="order_id" value="{{order['_id']}}">
+            <input type="hidden" name="status" value="Preparing">
+          <input type="submit" value="Mark As Preparing" class="order-now-btn">
+        </form>
+    {% endif%}
+            {% if session['role'] == 'customer' and order['status'] == 'Dispatched' %}
+            <form action="setOrderStatus" method="post">
+                <input type="hidden" name="order_id" value="{{order['_id']}}">
+                <input type="hidden" name="status" value="Delivered">
+              <input type="submit" value="Mark As Received" class="order-now-btn">
+            </form>
+          {% endif%}
+            {% if session['role'] == 'food_truck' and order['status'] == 'Preparing' %}
+        <form action="setOrderStatus" method="post">
+            <input type="hidden" name="order_id" value="{{order['_id']}}">
+            <input type="hidden" name="status" value="Prepared">
+          <input type="submit" value="Mark As Prepared" class="order-now-btn">
+        </form>
+    {% endif%}
+              {% if session['role'] == 'food_truck' and order['status'] == 'Prepared' %}
+              {% if order['order_type']=='Pick-up'%}
+            <form action="setOrderStatus" method="post">
+                <input type="hidden" name="order_id" value="{{order['_id']}}">
+                <input type="hidden" name="status" value="Delivered">
+              <input type="submit" value="Dispatch To Customer" class="order-now-btn">
+            </form>
+    {% endif%}
+             {% if order['order_type']=='Delivery'%}
+            <form action="assignDeliveryBoy" method="post">
+                <select name="delivery_boy_id" required>
+                     <option value="">Choose DeliveryBoy</option>
+                    {% for delivery_boy in delivery_boys%}
+                    {% if delivery_boy['account_status']=='InActive' %}
+                    <option value="{{delivery_boy['_id']}}" disabled>{{delivery_boy['first_name']}}-{{delivery_boy['zipcode']}}({{delivery_boy['account_status']}})</option>
+                    {% else%}
+                      <option value="{{delivery_boy['_id']}}">{{delivery_boy['first_name']}}-{{delivery_boy['zipcode']}}({{delivery_boy['account_status']}})</option>
+                    {% endif%}
+                    {% endfor%}
+                </select>
+                <input type="hidden" name="order_id" value="{{order['_id']}}">
+                <input type="hidden" name="status" value="DeliveryBoy Assigned">
+              <input type="submit" value="Assign DeliveryBoy" class="order-now-btn">
+            </form>
+    {% endif%}
+            {% endif%}
+              {% if session['role'] == 'delivery_boy' and order['status'] == 'DeliveryBoy Assigned' %}
+        <form action="dispatchToCustomer" method="post">
+            <input type="hidden" name="order_id" value="{{order['_id']}}">
+            <input type="hidden" name="status" value="Dispatched">
+          <input type="submit" value="Dispatch Order" class="order-now-btn">
+        </form>
+    {% endif%}
+
+
+            </div>
+
+
+{% endfor %}
+</div>

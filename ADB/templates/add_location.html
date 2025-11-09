@@ -1,0 +1,207 @@
+{% include 'admin_head.html' %}
+{% include 'links.html' %}
+<style>
+  .row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    margin: 0 20px;
+  }
+
+  .p-20 {
+    padding: 20px;
+  }
+
+  .mt-100 {
+    margin-top: 100px;
+  }
+
+  .w-30 {
+    width: 30%;
+  }
+
+  .w-40 {
+    width: 40%;
+  }
+
+  .w-10 {
+    width: 10%;
+  }
+
+  .card-container, .table-container {
+    background-color: #f8f9fa;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  }
+
+  .section-title {
+    font-size: 22px;
+    font-weight: bold;
+    text-align: center;
+    margin-bottom: 20px;
+    color: #333;
+  }
+
+  .form-control {
+    width: 100%;
+    padding: 10px 12px;
+    margin-top: 5px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    font-size: 16px;
+  }
+
+  .form-control:focus {
+    border-color: #007bff;
+    outline: none;
+  }
+
+  .btn {
+    border: none;
+    color: white;
+    font-size: 16px;
+    border-radius: 6px;
+    cursor: pointer;
+  }
+
+  .btn-primary {
+    background-color: #007bff;
+  }
+
+  .btn-warning {
+    background-color: #ffc107;
+    color: #000;
+  }
+
+  .btn-sm {
+    padding: 6px 10px;
+    font-size: 14px;
+  }
+
+  .w-100 {
+    width: 100%;
+  }
+
+  .mt-10 {
+    margin-top: 10px;
+  }
+
+  .mt-20 {
+    margin-top: 20px;
+  }
+
+  .mt-5 {
+    margin-top: 5px;
+  }
+
+  .p-10 {
+    padding: 10px;
+  }
+
+  .p-5 {
+    padding: 5px;
+  }
+
+  .m-10 {
+    margin: 10px 0;
+  }
+
+  table {
+    border-collapse: collapse;
+    width: 100%;
+    font-size: 15px;
+    background-color: white;
+  }
+
+  table th, table td {
+    border: 1px solid #ccc;
+    padding: 12px;
+    text-align: left;
+  }
+
+
+
+  table td form {
+    margin: 0;
+  }
+
+  /* Remove row hover if not needed */
+  /* table tbody tr:hover {
+    background-color: #f1f1f1;
+  } */
+
+  @media (max-width: 768px) {
+    .w-30, .w-40, .w-10 {
+      width: 100%;
+      margin-top: 20px;
+    }
+  }
+</style>
+
+
+<div class="row p-20 mt-100">
+  <div class="w-30">
+    <div class="card-container">
+      <div class="section-title middle">Add Locations</div>
+      <form action="add_location_action">
+        <div class="mt-10">
+          <input type="text" name="location_name" id="location_name" style="color:black" placeholder="Enter Location Name" class="form-control" required>
+        </div>
+           <div class="mt-10">
+          <input type="text" name="zipcode" id="zipcode" style="color:black" placeholder="Enter zipcode" class="form-control" required>
+        </div>
+         <div class="mt-10">
+          <input type="text" name="city" id="city" style="color:black" placeholder="Enter City" class="form-control" required>
+        </div>
+        <div class="mt-20">
+          <input type="submit" value="Add" class="btn w-100 btn-primary p-10 form-control">
+        </div>
+      </form>
+      <div class="text-center m-10">
+        {{message}}
+      </div>
+    </div>
+  </div>
+
+  <div class="w-10"></div>
+
+  <!-- View Categories Section -->
+  <div class="w-60">
+    <div class="table-container">
+      <div class="section-title middle">View Locations</div>
+      <table class="table w-100 p-10 mt-5">
+        <thead>
+          <tr>
+            <th>Location Name</th>
+            <th>Zipcode</th>
+            <th>City</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for location in locations: %}
+            <tr>
+              <td>{{ location['location_name'] }}</td>
+              <td>{{ location['zipcode'] }}</td>
+               <td>{{ location['city'] }}</td>
+
+              <td>
+                <form action="edit_location">
+                  <input type="hidden" value="{{ location['_id'] }}" name="location_id">
+                  <input type="submit" value="EDIT" class="btn btn-sm btn-warning p-5 form-control">
+                </form>
+                <div class="" style="margin-top:15px;">
+                  <a href="delete_location?location_id={{location['_id']}}" class="btn btn-sm p-5 form-control" style="background:red;width:100px">Delete</a>
+
+                </div>
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+

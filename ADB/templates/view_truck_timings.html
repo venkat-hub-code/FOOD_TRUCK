@@ -1,0 +1,161 @@
+{% include 'customer_head.html' %}
+{% include 'links.html' %}
+
+<style>
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f9f9f9;
+  }
+
+  .page-wrapper {
+    max-width: 1200px;
+    margin: 30px auto;
+    padding: 20px;
+  }
+
+  .search-form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 30px;
+  }
+
+  .search-form select {
+    padding: 10px 14px;
+    font-size: 15px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    min-width: 250px;
+    background-color: #fff;
+    transition: border-color 0.3s ease;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+  }
+
+  .search-form select:focus {
+    border-color: #3498db;
+    outline: none;
+  }
+
+  .timings-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: flex-start;
+  }
+
+  .timing-card {
+    width: calc(25% - 20px);
+    background-color: #fff;
+    border: 1px solid #e0e0e0;
+    border-radius: 10px;
+    padding: 16px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    box-sizing: border-box;
+  }
+
+  .timing-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  }
+
+  .timing-card div {
+    margin-bottom: 8px;
+    font-size: 15px;
+    color: #333;
+  }
+
+  .timing-card div strong {
+    color: #2c3e50;
+  }
+
+  .edit-link {
+    display: inline-block;
+    margin-top: 10px;
+    padding: 8px 14px;
+    background-color: #3498db;
+    color: #fff;
+    text-decoration: none;
+    border-radius: 5px;
+    font-size: 14px;
+    transition: background-color 0.3s ease;
+  }
+
+  .edit-link:hover {
+    background-color: #2980b9;
+  }
+
+  @media (max-width: 1200px) {
+    .timing-card {
+      width: calc(33.33% - 20px);
+    }
+  }
+
+  @media (max-width: 900px) {
+    .timing-card {
+      width: calc(50% - 20px);
+    }
+  }
+
+  @media (max-width: 600px) {
+    .timing-card {
+      width: 100%;
+    }
+
+    .search-form {
+      flex-direction: column;
+      align-items: stretch;
+    }
+
+    .search-form select {
+      width: 100%;
+    }
+  }
+
+  .no-timings {
+    text-align: center;
+    color: #888;
+    font-size: 16px;
+    margin-top: 40px;
+  }
+</style>
+
+<div class="page-wrapper">
+
+  <form class="search-form" action="view_truck_timings" method="GET">
+    <input type="hidden" name="food_truck_id" value="{{food_truck_id}}">
+    <select name="location_id" onchange="this.form.submit()">
+      <option value="">-- Select Location --</option>
+      {% for location in locations %}
+        <option value="{{ location['_id'] }}" {% if str(location['_id']) == str(location_id) %}selected{% endif %}>
+          {{ location['location_name'] }}--{{location['zipcode']}}
+        </option>
+      {% endfor %}
+    </select>
+  </form>
+
+  {% if food_truck.timings %}
+    <div class="timings-grid">
+      {% for timing in food_truck.timings %}
+  {% if not location_id or str(location_id) == str(timing['location_id']) %}
+    {% set location = get_location_by_location_id(timing['location_id']) %}
+    <div class="timing-card">
+      <div><strong>Day:</strong> {{ timing.day }}</div>
+      <div><strong>Location:</strong> {{ location['location_name'] }} - {{ location['zipcode'] }}</div>
+      <div><strong>From:</strong> {{ timing['from_time'].strftime("%I:%M %p") }}</div>
+      <div><strong>To:</strong> {{ timing['to_time'].strftime("%I:%M %p") }}</div>
+      <a href="food_menu?timing_id={{ timing['timing_id'] }}&food_truck_id={{ food_truck['_id'] }}" class="edit-link">
+        Menu
+      </a>
+    </div>
+  {% endif %}
+{% endfor %}
+
+    </div>
+  {% else %}
+    <div class="no-timings">No timings added yet.</div>
+  {% endif %}
+
+</div>

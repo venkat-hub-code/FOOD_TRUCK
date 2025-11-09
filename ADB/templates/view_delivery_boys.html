@@ -1,0 +1,46 @@
+
+{% include 'admin_head.html' %}
+<div class=" food-truck-table mt-20 w-100">
+    <h3 class="text-center">View Delivery Boys</h3>
+    <table border="1" class="w-100">
+        <thead>
+        <tr>
+            <th>First_name</th>
+            <th>Last_name</th>
+            <th>Email</th>
+            <th>Phone</th>
+            <th>Adress</th>
+            <th>State</th>
+            <th>City</th>
+            <th>Zipcode</th>
+            <th>Status</th>
+            <th>Action</th>
+
+        </tr>
+        </thead>
+        <tbody>
+        {% for delivery_boy in delivery_boys%}
+        <tr>
+            <td>{{delivery_boy['first_name']}}</td>
+            <td>{{delivery_boy['last_name']}}</td>
+            <td>{{delivery_boy['email']}}</td>
+            <td>{{delivery_boy['phone']}}</td>
+            <td>{{delivery_boy['address']}}</td>
+            <td>{{delivery_boy['state']}}</td>
+            <td>{{delivery_boy['city']}}</td>
+            <td>{{delivery_boy['zipcode']}}</td>
+            <td>{{delivery_boy['status']}}</td>
+            {% if delivery_boy['status']=="Not Verified" %}
+                <td><a href="active_delivery_boy?delivery_boy_id={{delivery_boy['_id']}}">Activated</a></td>
+                 {% else %}
+                <td><a href="deactive_delivery_boy?delivery_boy_id={{delivery_boy['_id']}}">De-activated</a></td>
+            {% endif %}
+
+        </tr>
+        {% endfor %}
+
+        </tbody>
+    </table>
+</div>
+
+
